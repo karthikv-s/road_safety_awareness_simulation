@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Road Safety Awareness</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="container nav-row" role="navigation" aria-label="Top">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <div class="brand" style="margin-right:12px;">
+          <div class="logo" aria-hidden="true">RS</div>
+          <div style="line-height:1;">
+            <div style="font-size:14px;opacity:.95">Road Safety</div>
+            <div style="font-size:11px;opacity:.85">Awareness Initiative</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Desktop Nav -->
+      <nav class="desktop" aria-label="Main navigation">
+        <a href="#home" data-scroll>Home</a>
+        <a href="#tips" data-scroll>Safety Tips</a>
+        <a href="#stats" data-scroll>Statistics</a>
+        <a href="#pledge" id="pledge-link" data-scroll>Take Pledge</a>
+        <a href="#stories" data-scroll>Stories</a>
+        <button class="cta-btn" id="donateBtn">Donate</button>
+        <button class="toggle" id="darkToggle" aria-pressed="false" title="Toggle dark mode">🌙</button>
+      </nav>
+
+      <!-- Mobile hamburger -->
+      <button class="hamburger" id="hamburger" aria-label="Open menu">☰</button>
+    </div>
+
+    <!-- MOBILE NAV (hidden by default) -->
+    <div id="mobileNav" style="display:none;padding:12px 18px;background:rgba(0,0,0,0.14);">
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <a href="#home" style="color:white;text-decoration:none;font-weight:600">Home</a>
+        <a href="#tips" style="color:white;text-decoration:none;font-weight:600">Safety Tips</a>
+        <a href="#stats" style="color:white;text-decoration:none;font-weight:600">Statistics</a>
+        <a href="#pledge" id="pledge-link-2" style="color:white;text-decoration:none;font-weight:600">Take Pledge</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="home" aria-label="Hero section">
+    <!-- YouTube Background -->
+    <div class="video-bg" aria-hidden="true">
+      <iframe
+        src="https://www.youtube.com/embed/yX7PGlcmbac?autoplay=1&mute=1&controls=0&showinfo=0&rel=0&loop=1&playlist=yX7PGlcmbac&modestbranding=1"
+        frameborder="0"
+        allow="autoplay;encrypted-media"
+        allowfullscreen
+        title="Road safety background"
+      ></iframe>
+    </div>
+
+    <div class="hero-inner container">
+      <div class="hero-grid">
+        <div class="hero-left">
+          <h1 data-reveal>Safe Roads, Safer Lives</h1>
+          <p data-reveal>This page is dedicated to raising awareness about road safety — tips, data, survivor stories, and actions you can take. Join our pledge to make roads safer for everyone.</p>
+          <div class="btn-row" data-reveal>
+            <button class="btn-primary" id="learnBtn">Learn More</button>
+            <button class="btn-ghost" id="takePledgeBtn">Take a Pledge</button>
+            <!-- Get Started button -->
+            <a class="btn-primary" id="getStartedBtn" href="getstarted.html" style="text-decoration:none;display:inline-flex;align-items:center;justify-content:center;">Get Started</a>
+          </div>
+        </div>
+
+        <div class="stat-cards" aria-hidden="false">
+          <div class="stat-card" data-reveal>
+            <div class="num" id="stat-total-deaths">0</div>
+            <div class="label">Annual Road Fatalities (est.)</div>
+          </div>
+          <div class="stat-card" data-reveal>
+            <div class="num" id="stat-monthly-accidents">0</div>
+            <div class="label">Monthly Reported Accidents</div>
+          </div>
+          <div class="stat-card" data-reveal>
+            <div class="num" id="stat-pledged">0</div>
+            <div class="label">People Taken Pledge</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN -->
+  <main class="container" id="maincontent">
+
+    <!-- TICKER -->
+    <div class="ticker-wrap" aria-hidden="true">
+      <div class="ticker" id="ticker">
+        Always wear a seatbelt • Wear helmets • Follow speed limits • Don't drink and drive • Keep safe distance • Check blind spots • Respect pedestrians • Keep distractions away •
+      </div>
+    </div>
+
+    <!-- SAFETY TIPS CARDS -->
+    <section class="section" id="tips" aria-labelledby="tips-heading">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <h2 id="tips-heading">Key Safety Tips</h2>
+        <div class="muted">Simple habits that save lives</div>
+      </div>
+
+      <div class="card-row">
+        <div class="card" data-reveal>
+          <h3>Always Wear Seatbelts</h3>
+          <p class="muted">Seatbelts reduce the risk of fatal injury by a large margin. Make it a rule for drivers and passengers.</p>
+        </div>
+        <div class="card" data-reveal>
+          <h3>Helmet Safety</h3>
+          <p class="muted">A proper helmet can protect your head and reduce serious injury. Fasten it correctly every ride.</p>
+        </div>
+        <div class="card" data-reveal>
+          <h3>Obey Speed Limits</h3>
+          <p class="muted">Faster speeds reduce reaction time and increase severity of crashes. Slow down, arrive alive.</p>
+        </div>
+        <div class="card" data-reveal>
+          <h3>Avoid Distractions</h3>
+          <p class="muted">Phones, music, and passengers can distract. Focus on the road — it's not worth risking a life.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATISTICS + COUNTERS + CHARTS -->
+    <section class="section" id="stats" aria-labelledby="stats-heading">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <h2 id="stats-heading">Interactive Statistics</h2>
+        <div class="muted">Realistic sample data — edit with real numbers</div>
+      </div>
+
+      <div class="card" style="padding:18px;">
+        <div class="cols">
+          <div>
+            <!-- Counters -->
+            <div class="counters" style="margin-bottom:18px;">
+              <div class="counter" data-reveal>
+                <div class="value" id="counter-deaths">0</div>
+                <div class="desc">Total Fatalities This Year</div>
+              </div>
+              <div class="counter" data-reveal>
+                <div class="value" id="counter-injuries">0</div>
+                <div class="desc">Estimated Serious Injuries</div>
+              </div>
+              <div class="counter" data-reveal>
+                <div class="value" id="counter-pledge">0</div>
+                <div class="desc">Pledges This Month</div>
+              </div>
+            </div>
+
+            <!-- Bar Chart -->
+            <div style="background:linear-gradient(180deg,#fff,#fbfdff);padding:12px;border-radius:10px;">
+              <h4 style="margin:0 0 8px">Accidents by Cause (sample)</h4>
+              <canvas id="causesChart" height="220" aria-label="Bar chart showing causes of accidents"></canvas>
+            </div>
+          </div>
+
+          <!-- Line Chart / Small summary -->
+          <aside>
+            <h4 style="margin-top:0">Yearly Trend</h4>
+            <canvas id="trendChart" height="260" aria-label="Line chart showing yearly fatalities"></canvas>
+            <p class="muted" style="margin-top:8px">Data shown is demonstrative. Replace with live/official stats for a data-driven campaign.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLEDGE CTA -->
+    <section class="section" id="pledge">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <h2>Take the Road Safety Pledge</h2>
+        <div class="muted">A small promise with a big impact</div>
+      </div>
+
+      <div class="card" style="display:flex;flex-direction:column;gap:12px;">
+        <p class="muted">Click below to sign a pledge — we’ll store the pledge locally and increment the counters. (For real deployment: POST to your server / database.)</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <button class="btn-primary" id="openPledge">Take Pledge</button>
+          <button class="btn-ghost" id="viewPledges">View Pledges</button>
+          <a class="btn-primary" href="getstarted.html" style="text-decoration:none;display:inline-flex;align-items:center;justify-content:center;">Get Started</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS / STORIES -->
+    <section class="section" id="stories" aria-labelledby="stories-heading">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <h2 id="stories-heading">Survivor Stories</h2>
+        <div class="muted">Real voices advocating safer behavior</div>
+      </div>
+
+      <div class="slider card" aria-roledescription="carousel">
+        <div class="slides" id="slides" aria-live="polite">
+          <div class="slide" tabindex="0">
+            <h4>Ravi, 29</h4>
+            <p>I was hit by an inattentive driver — wearing the right helmet saved my life. Now I advocate for proper helmets every trip.</p>
+          </div>
+          <div class="slide" tabindex="0">
+            <h4>Meera, 42</h4>
+            <p>Slow driving in heavy rain kept my family safe. We need better road education in schools.</p>
+          </div>
+          <div class="slide" tabindex="0">
+            <h4>Anand, 21</h4>
+            <p>After a collision, I learned how dangerous speeding is. I joined a local road safety group to spread awareness.</p>
+          </div>
+          <div class="slide" tabindex="0">
+            <h4>Priya, 34</h4>
+            <p>Seatbelts saved my son's life. I always remind friends and family — small habits matter.</p>
+          </div>
+        </div>
+
+        <div class="slider-controls">
+          <!-- Custom orange arrows -->
+          <button id="prevSlide" class="story-arrow" aria-label="Previous story">◀</button>
+          <button id="nextSlide" class="story-arrow" aria-label="Next story">▶</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- PLEDGE MODAL -->
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="pledgeTitle">
+    <div class="modal" role="document" aria-describedby="pledgeDesc">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+        <h3 id="pledgeTitle">Take the Road Safety Pledge</h3>
+        <button class="close-x" id="closeModal" aria-label="Close modal">✕</button>
+      </div>
+      <p class="muted" id="pledgeDesc">I pledge to follow road safety rules, avoid distractions, and promote safe driving habits.</p>
+
+      <form id="pledgeForm">
+        <div class="field">
+          <label for="name">Your name</label>
+          <input id="name" name="name" placeholder="Your full name" required>
+        </div>
+        <div class="field">
+          <label for="email">Email (optional)</label>
+          <input id="email" name="email" placeholder="name@example.com" type="email">
+        </div>
+        <div class="field">
+          <label for="message">Why do you pledge? (optional)</label>
+          <textarea id="message" rows="3" placeholder="A short note..."></textarea>
+        </div>
+
+        <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px">
+          <button type="button" class="btn-ghost" id="cancelPledge">Cancel</button>
+          <button type="submit" class="btn-primary">Submit Pledge</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- DONATE MODAL (UPI QR placeholder + icons) -->
+  <div class="modal-backdrop" id="donateBackdrop" role="dialog" aria-modal="true" aria-labelledby="donateTitle">
+    <div class="modal" role="document" style="max-width:760px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+        <h3 id="donateTitle">Support Road Safety — Donate</h3>
+        <button class="close-x" id="closeDonate" aria-label="Close donate">✕</button>
+      </div>
+      <p class="muted">You can support our awareness campaigns and community workshops. Scan the UPI QR below or use a UPI id in your app.</p>
+
+      <div class="donate-content">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:12px">
+          <div class="qr-placeholder" aria-hidden="true">
+            <!-- Simple SVG QR placeholder -->
+            <svg width="130" height="130" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden>
+              <rect width="100" height="100" fill="#fff"/>
+              <rect x="10" y="10" width="20" height="20" fill="#111"/>
+              <rect x="70" y="10" width="20" height="20" fill="#111"/>
+              <rect x="10" y="70" width="20" height="20" fill="#111"/>
+              <rect x="40" y="40" width="8" height="8" fill="#111"/>
+              <rect x="52" y="52" width="8" height="8" fill="#111"/>
+              <rect x="64" y="40" width="8" height="8" fill="#111"/>
+            </svg>
+            <div style="font-size:12px;color:#777;margin-top:8px">Scan to Donate (UPI)</div>
+          </div>
+
+          <div style="font-size:13px;color:var(--muted)">UPI ID: <strong>roadsafety@upi</strong></div>
+        </div>
+
+        <div class="payment-icons">
+          <div class="pay-badge">📱 Google Pay</div>
+          <div class="pay-badge">📱 PhonePe</div>
+          <div class="pay-badge">📱 Paytm</div>
+          <div class="pay-badge">🏦 Netbanking (coming soon)</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <h3>Road Safety Awareness</h3>
+        <p class="muted">We are a community-driven initiative to lower road accidents through education, advocacy, and action.</p>
+        <p class="muted" style="margin-top:12px">&copy; <span id="year"></span> Road Safety Awareness Initiative</p>
+      </div>
+      <div>
+        <h4 style="margin-top:0">Contact</h4>
+        <p class="muted" style="margin:0">Email: contact@roadsafety.org</p>
+        <p class="muted" style="margin:6px 0 0">Follow us on social media to stay updated</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SCRIPT -->
+  <script src="index.js"></script>
+</body>
+</html>

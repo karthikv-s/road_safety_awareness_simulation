@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Advanced Speedometer Dashboard — Offline Route Classification</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+<link rel="stylesheet" href="getstarted.css">
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <div class="logo">Advanced Speedometer Dashboard</div>
+        <div>
+        <button id="dark-mode-btn">🌙 Dark Mode</button>
+    </div>
+        <div class="location-info">
+            <div>Latitude: <span id="latitude">0.0000</span></div>
+            <div>Longitude: <span id="longitude">0.0000</span></div>
+        </div>
+    </div>
+
+    <div class="mode-toggle">
+        <span class="toggle-label">GPS Mode</span>
+        <label class="switch">
+            <input type="checkbox" id="mode-toggle">
+            <span class="slider"></span>
+        </label>
+        <span style="width:20px;"></span>
+        <span class="toggle-label">Presentation Mode</span>
+    </div>
+
+    <!-- Changed vehicle selection to radio (single selection) -->
+    <div class="vehicle-selection" id="vehicle-selection">
+        <label><input type="radio" name="vehicle" value="Car"> Car</label>
+        <label><input type="radio" name="vehicle" value="Bike"> Bike</label>
+        <label><input type="radio" name="vehicle" value="Scooter"> Scooter</label>
+        <label><input type="radio" name="vehicle" value="Heavy Vehicle"> Heavy Vehicle</label>
+    </div>
+    <div id="vehicle-warning">⚠️ Please select a vehicle type before changing speed!</div>
+
+    <div class="dashboard">
+        <div class="card speedometer-container">
+            <h2>Current Speed</h2>
+            <div class="speed-display">
+                <span id="current-speed">0</span>
+                <span class="speed-unit">km/h</span>
+            </div>
+            <div class="status-message" id="status-message">Safe Driving</div>
+
+            <!-- 🎯 Smaller, Responsive Gauge -->
+            <div class="gauge-wrapper">
+                <canvas id="speed-gauge"></canvas>
+            </div>
+        </div>
+
+        <div class="controls">
+            <div class="presentation-mode">
+                <span class="presentation-label">Set Speed:</span>
+                <div class="slider-container">
+                    <input type="range" id="speed-slider" min="0" max="140" value="0">
+                </div>
+                <span class="slider-value" id="slider-value">0 km/h</span>
+            </div>
+            <div id="presentation-warning" style="color:red; font-weight:bold; display:none; margin-top:5px;">
+                ⚠️ Please enable Presentation Mode to change speed!
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Speed History</h2>
+            <div class="speed-chart-container">
+                <canvas id="speed-chart"></canvas>
+            </div>
+        </div>
+
+        <div class="card driver-score-container">
+            <h2>Driver Safety Score</h2>
+            <div class="score-display" id="driver-score">100</div>
+            <div class="score-label">Out of 100</div>
+            <div class="score-breakdown">
+                <div class="breakdown-item"><span>Speed Consistency:</span><span id="consistency-score">100</span></div>
+                <div class="breakdown-item"><span>Speed Limit Adherence:</span><span id="limit-score">100</span></div>
+                <div class="breakdown-item"><span>Acceleration Smoothness:</span><span id="acceleration-score">100</span></div>
+                <div class="breakdown-item"><span>Braking Smoothness:</span><span id="braking-score">100</span></div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Safety Tips</h2>
+            <div class="safety-tips">
+                <h3>How to Improve Your Driving Safety</h3>
+                <ul class="tips-list" id="safety-tips-list">
+                    <li>Maintain a safe following distance from the vehicle ahead</li>
+                    <li>Always use turn signals when changing lanes or turning</li>
+                    <li>Regularly check your mirrors to be aware of your surroundings</li>
+                    <li>Avoid distractions like mobile phones while driving</li>
+                    <li>Adjust your speed according to road and weather conditions</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <center><button id="reset-btn">Reset Data</button></center>
+
+    <!-- Map Card -->
+    <div class="card" style="margin-top:20px;">
+        <h2>Map System (Offline classification)</h2>
+        <p>Click once to select <b>Current Location</b> and again for <b>Destination</b>. Third click clears and restarts.</p>
+        <div id="map"></div>
+        <p id="distance-info" class="route-info"></p>
+        <p id="route-type-info" class="route-info"></p>
+    </div>
+</div>
+
+<!-- Scripts -->
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<script src="getstarted.js"></script>
+
+</body>
+</html>
